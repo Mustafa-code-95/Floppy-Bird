@@ -1,0 +1,16 @@
+Package: floppy-bird
+Version: 1.0
+Architecture: all
+Maintainer: Mustafa Aksoy <218445163+Mustafa-code-95@users.noreply.github.com>
+Depends: python3 (>= 3.10), python3-pygame
+Filename: ./FloppyBird.deb
+Size: 24891892
+MD5sum: 446116276650ad340e75091844d1b392
+SHA1: 59bc7110b7609187d1e3f58209f0177c6efee33b
+SHA256: fb4391e92b3f01b9b5f60e65e5959815e89a3fa7b08fc22fd5aa8952ee3bb7fd
+Section: games
+Priority: optional
+Description: Free FlappyBird
+ This is a free FlappyBird game.
+ Inspired by FlappyBird from DotGears.
+
