@@ -105,6 +105,13 @@ def start():
     global GameStart
     GameStart = False
 
+# Copyrights
+small_font = pygame.font.SysFont("arial", 14)
+copyright_color = (255, 255, 255)
+copyright_surf = small_font.render("Copyright © 2026 Mustafa-code-95", True, copyright_color)
+copyright_rect = copyright_surf.get_rect(topright=(WIDTH - 10, 2))
+
+
 # BUTTONS
 class Button():
     def __init__(self, pos:int, img, img_hov, scale:int, command=restart):
@@ -188,6 +195,7 @@ def update():
         show_scoreboard()
     if GameOver:
         display.blit(gameover_title, (display.get_width()/2-250, 150))
+    display.blit(copyright_surf, copyright_rect)
 
 
 while run:
@@ -255,6 +263,7 @@ while run:
             display.blit(gameover_title, (display.get_width()/2-250, 150))
             show_scoreboard()
             restart_btn.update()
+            display.blit(copyright_surf, copyright_rect)
             pygame.display.update()
             time.sleep(0.05)
 
