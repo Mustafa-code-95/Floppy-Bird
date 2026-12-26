@@ -41,7 +41,9 @@ flappybird_title = pygame.transform.scale(pygame.image.load("textures/titles/mai
 fps = 2000
 
 ## Colors
-bg = pygame.transform.scale(pygame.image.load("textures/background/background.png").convert(), (WIDTH, HEIGHT))
+theme = 0
+themes = ["classic", "special", "cloudy"]
+bg = pygame.transform.scale(pygame.image.load("textures/background/background_" + themes[theme] + ".png").convert(), (WIDTH, HEIGHT))
 
 ## Physics
 min_lift_velocity = 100
@@ -78,8 +80,8 @@ birdy = display.get_height()/2-bird_y_size
 
 # PIPES
 pipes = []
-pipeup = pygame.transform.scale_by(t := pygame.image.load("textures/pipes/pipe_up.png").convert_alpha(), pipe_width / t.get_width())
-pipedown = pygame.transform.scale_by(t := pygame.image.load("textures/pipes/pipe_down.png").convert_alpha(), pipe_width / t.get_width())
+pipeup = pygame.transform.scale_by(t := pygame.image.load("textures/pipes/" + themes[theme] + "_pipe_up.png").convert_alpha(), pipe_width / t.get_width())
+pipedown = pygame.transform.scale_by(t := pygame.image.load("textures/pipes/" + themes[theme] + "_pipe_down.png").convert_alpha(), pipe_width / t.get_width())
 
 # SCORE BOARD
 score = 0
@@ -106,7 +108,7 @@ def start():
     GameStart = False
 
 # Copyrights
-small_font = pygame.font.SysFont("arial", 14)
+small_font = pygame.font.SysFont(["dejavusans", "liberationsans", "notosans"], 14)
 copyright_color = (255, 255, 255)
 copyright_surf = small_font.render("Copyright © 2026 Mustafa-code-95", True, copyright_color)
 copyright_rect = copyright_surf.get_rect(topright=(WIDTH - 10, 2))
@@ -212,7 +214,8 @@ while run:
                 run = False
             if event.type == pygame.MOUSEBUTTONDOWN:
                 click = True
-        update()
+        if GameStart:
+            update()
         startbtn.update()
         settings.update()
         display.blit(flappybird_title, (display.get_width()/2-300, 100))
